@@ -72,12 +72,15 @@ Describe what you want in plain language. The skill activates on its own when a 
 
 ```
 Build a pricing section on my staging page with three plans.
+Add a testimonials section to my About page — show me a few options first.
 Fix the spacing in my hero — it's cramped on mobile.
 Copy the testimonials section from my old site to this one.
 My widgets aren't showing up in the AI tools. What's wrong?
 ```
 
 **What happens next.** The skill runs a five-phase workflow: it reads your site's design guide, global colours, fonts, and available widgets before generating anything; commits to a design direction and states its plan; asks before anything destructive; builds with v3 containers by default; then verifies every element landed correctly and runs a design QA pass.
+
+**Standard sections start from Premium Templates.** For a hero, team, testimonials, pricing, contact, or similar section, the skill browses the [Premium Templates](https://premiumtemplates.io) catalog first (PA 4.11.100+, with the Premium Templates feature enabled), shows you a shortlist with live preview links, inserts the one you pick, and then customizes its text and images in place. It asks whether to keep the template's own look or align it to your site's colours and fonts. Free sites see free templates first; Pro templates are named, not pushed.
 
 **What it will not do without asking.** Publish a page, change post status, delete an element, enable a disabled widget, alter global settings or theme styles, or edit a page you did not put in scope. New work lands as a draft.
 
@@ -92,6 +95,7 @@ My widgets aren't showing up in the AI tools. What's wrong?
 skills/premium-addons-elementor/
 ├── SKILL.md                  core workflow, safety gates, ability index
 └── references/
+    ├── premium-templates.md  catalog-first sections: categories, shortlist, insert, warnings
     ├── widget-selection.md   intent → widget map, free/PRO flags
     ├── global-addons.md      effect vocabulary → addon
     ├── page-patterns.md      section recipes
@@ -104,7 +108,7 @@ The plugin ships no MCP configuration, because the Premium Addons endpoint is sp
 
 ## Posture
 
-- **No direct network access.** The skill itself makes no outbound HTTP requests. Site operations occur through the MCP connection you explicitly configure.
+- **No direct network access.** The skill itself makes no outbound HTTP requests. Site operations occur through the MCP connection you explicitly configure; the Premium Templates catalog is fetched by your site's plugin, not by the skill.
 - **Zero scripts.** No executables, no build step, no postinstall. Execution belongs to the MCP.
 - **No bundled site data.** Nothing about your site is stored or persisted by the skill. Site information is retrieved at runtime through your authorized MCP connection.
 - **Drafts by default.** The skill never publishes, deletes, or changes site-wide settings without explicit approval in-conversation.
